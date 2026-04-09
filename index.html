@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Ising Model — WebGPU</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #1a1a1a;
+      color: #ccc;
+      font-family: monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 16px;
+    }
+    canvas {
+      image-rendering: pixelated;
+      border: 1px solid #333;
+    }
+    #controls {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    /* sim-controls injects slider-group divs; display:contents lets them
+       participate in the parent #controls flex layout directly */
+    #sim-controls { display: contents; }
+    .slider-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    button {
+      background: #333;
+      color: #ccc;
+      border: 1px solid #555;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-family: monospace;
+      font-size: 13px;
+    }
+    button:hover { background: #444; }
+    .mode-group { display: flex; gap: 2px; }
+    .sim-btn { background: #2a2a2a; border-color: #444; }
+    .sim-btn.active { background: #1a4a7a; border-color: #4a8acd; color: #fff; }
+    #info { font-size: 11px; color: #555; }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <div id="controls">
+    <div class="mode-group">
+      <button class="sim-btn">Metropolis</button>
+      <button class="sim-btn active">Mean-field</button>
+      <button class="sim-btn">K-means</button>
+    </div>
+    <div id="sim-controls"></div>
+    <button id="resetHot">Reset (hot)</button>
+    <button id="resetCold">Reset (cold)</button>
+    <button id="pauseBtn">Pause</button>
+  </div>
+  <div id="info"><span id="spf">10</span> sweeps/frame</div>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
